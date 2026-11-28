@@ -424,6 +424,9 @@ Window {
 
     function open() {
         if (leaving) finishLeaving()
+        // Süren bir replay varsa bulunan sonuçla hemen sonuçlandırılır; ana model kullanıcıya temiz kalır
+        if (pendingReplay) tryReplay(true)
+        endReplay()
         const scr = root.screen ?? Qt.application.screens[0]
         controller.setTopMargin(root.LayerShell.Window, Math.round(scr.height * topRatio) - shadowMargin)
         loadHistory()
@@ -449,7 +452,7 @@ Window {
         // "Son aramayı hatırla" açıksa metin, mod ve sonuçlar bir sonraki açılışa kalır
         if (config.rememberQuery !== true || listKind === "help") {
             field.text = ""
-            results.clear()
+            if (replayQuery === null) results.clear()
             hasResults = false
             mode = ""
         }
@@ -681,50 +684,64 @@ Window {
                              String(results.data(idx, Milou.ResultsModel.CategoryRole) ?? ""))
     }
 
-    // Geçmişteki bir öğe, kaydedilen sorgu arka planda yeniden çalıştırılıp
-    // aynı kimlikli sonuç bulunarak açılır.
+    // Geçmişteki bir öğe, kaydedilen sorgu arka planda ana sonuç modelinde yeniden çalıştırılıp
+    // aynı kimlikli sonuç bulunarak açılır. Ayrı bir ResultsModel kurulmaz: her model kendi
+    // RunnerManager'ını kurup tüm KRunner eklentilerini (iş parçacıkları, inotify örnekleri)
+    // yeniden yükler. replayQuery null değilken ana modelin sorgusu odur; bitince bağ alana döner.
     property var pendingReplay: null
+    property var replayQuery: null
 
     function replay(i) {
         const e = historyModel.get(i)
-        pendingReplay = { id: e.matchId, display: e.display }
         controller.recordRun(e.query, e.matchId, e.display, e.subtext, e.decoration, e.origCategory)
         close()
-        replayModel.queryString = ""
-        replayModel.queryString = e.query
+        results.clear()
+        pendingReplay = { id: e.matchId, display: e.display }
+        replayQuery = e.query
         replayTimeout.restart()
     }
 
     function tryReplay(lastTry) {
         if (!pendingReplay) return
         let fallback = -1
-        for (let r = 0; r < replayModel.rowCount(); r++) {
-            const idx = replayModel.index(r, 0)
-            if (replayModel.data(idx, Milou.ResultsModel.IdRole) === pendingReplay.id) {
+        for (let r = 0; r < results.rowCount(); r++) {
+            const idx = results.index(r, 0)
+            if (results.data(idx, Milou.ResultsModel.IdRole) === pendingReplay.id) {
                 finishReplay(idx)
                 return
             }
-            if (fallback < 0 && replayModel.data(idx, Qt.DisplayRole) === pendingReplay.display)
+            if (fallback < 0 && results.data(idx, Qt.DisplayRole) === pendingReplay.display)
                 fallback = r
         }
         if (lastTry) {
-            if (fallback >= 0) finishReplay(replayModel.index(fallback, 0))
-            else pendingReplay = null
+            if (fallback >= 0) finishReplay(results.index(fallback, 0))
+            else {
+                pendingReplay = null
+                Qt.callLater(endReplay)
+            }
         }
     }
 
     function finishReplay(idx) {
         pendingReplay = null
         replayTimeout.stop()
-        replayModel.run(idx)
-        Qt.callLater(replayModel.clear)
+        results.run(idx)
+        // Model kendi sinyali içindeyken temizlenmez; bir sonraki olay döngüsüne bırakılır.
+        Qt.callLater(endReplay)
     }
 
-    Milou.ResultsModel {
-        id: replayModel
-        limit: 50
-        onRowsInserted: root.tryReplay(false)
-        onQueryingChanged: if (!querying) root.tryReplay(true)
+    // Replay sonuçları ana modelden silinir ve sorgu yeniden alana bağlanır; böylece bir sonraki
+    // açılışta replay'den kalma satırlar görünmez ve hatırlanan metin varsa sorgusu yeniden çalışır.
+    function endReplay() {
+        pendingReplay = null
+        replayTimeout.stop()
+        if (replayQuery === null) return
+        results.clear()
+        replayQuery = null
+        if (results.rowCount() === 0) {
+            narrowDelay.stop()
+            hasResults = false
+        }
     }
 
     Timer {
@@ -964,10 +981,12 @@ Window {
 
     Milou.ResultsModel {
         id: results
-        limit: root.config.resultLimit ?? 25
-        queryString: root.listKind === "results" ? field.text : ""
+        limit: root.replayQuery !== null ? 50 : (root.config.resultLimit ?? 25)
+        queryString: root.replayQuery !== null ? root.replayQuery
+                   : root.listKind === "results" ? field.text : ""
         singleRunner: root.modeRunner !== "" && !root.modeRunner.startsWith(":") ? root.modeRunner : ""
         onQueryStringChangeRequested: (text, pos) => {
+            if (root.replayQuery !== null) return
             field.text = text
             field.cursorPosition = pos
         }
@@ -981,6 +1000,7 @@ Window {
             Qt.callLater(root.scanResults)
         }
         onRowsInserted: {
+            if (root.pendingReplay) root.tryReplay(false)
             if (list.currentIndex < 0) list.currentIndex = 0
             Qt.callLater(root.scanResults)
         }
@@ -988,6 +1008,7 @@ Window {
         onQueryingChanged: {
             root.syncHeight()
             if (!querying && root.pendingRun) Qt.callLater(root.flushPendingRun)
+            if (!querying && root.pendingReplay) root.tryReplay(true)
         }
     }
 
