@@ -272,9 +272,14 @@ def load_config():
     except (OSError, ValueError) as e:
         print(f"Ayar dosyası okunamadı, varsayılanlar kullanılıyor: {e}", file=sys.stderr)
         return config
+    if not isinstance(user, dict):
+        print("Ayar dosyası bir JSON nesnesi değil, varsayılanlar kullanılıyor.", file=sys.stderr)
+        return config
     if "prefixes" in user and "modes" not in user:
-        user["modes"] = migrate_prefixes(user.pop("prefixes"))
-        write_config({**config, **{k: v for k, v in user.items() if k in config}})
+        prefixes = user.pop("prefixes")
+        if isinstance(prefixes, dict):
+            user["modes"] = migrate_prefixes(prefixes)
+            write_config({**config, **{k: v for k, v in user.items() if k in config}})
     for key, value in user.items():
         if key not in config:
             continue
@@ -511,9 +516,25 @@ class History:
         self.entries = {}
         try:
             with open(HISTORY_FILE, encoding="utf-8") as f:
-                self.entries = {e["id"]: e for e in json.load(f)}
-        except (OSError, ValueError, KeyError):
-            pass
+                stored = json.load(f)
+            if isinstance(stored, list):
+                for entry in stored:
+                    if not isinstance(entry, dict):
+                        continue
+                    match_id = entry.get("id")
+                    count, last = entry.get("count"), entry.get("last")
+                    if (not isinstance(match_id, str) or not match_id
+                            or not isinstance(count, (int, float)) or isinstance(count, bool)
+                            or not isinstance(last, (int, float)) or isinstance(last, bool)):
+                        continue
+                    cleaned = dict(entry)
+                    cleaned.update(id=match_id, count=max(0, int(count)), last=float(last))
+                    for key in ("query", "display", "subtext", "category", "icon"):
+                        if not isinstance(cleaned.get(key, ""), str):
+                            cleaned[key] = ""
+                    self.entries[match_id] = cleaned
+        except (OSError, ValueError, TypeError):
+            self.entries = {}
 
     def save(self):
         os.makedirs(STATE_DIR, exist_ok=True)
@@ -795,11 +816,22 @@ def get_shortcut():
 
 def set_shortcut(seq, take_from_krunner=False):
     text = seq.toString(QKeySequence.PortableText)
+    original_kandil = current_keys(KANDIL_ACTION)
+    original_krunner = None
     if take_from_krunner and text:
-        krunner = current_keys(KRUNNER_ACTION, KRUNNER_DEFAULT_KEYS)
-        if text in krunner:
-            write_keys(KRUNNER_ACTION, [k for k in krunner if k != text])
-    return write_keys(KANDIL_ACTION, [text] if text else [])
+        original_krunner = current_keys(KRUNNER_ACTION, KRUNNER_DEFAULT_KEYS)
+        if text in original_krunner:
+            if not write_keys(KRUNNER_ACTION, [k for k in original_krunner if k != text]):
+                write_keys(KRUNNER_ACTION, original_krunner)
+                return False
+    if write_keys(KANDIL_ACTION, [text] if text else []):
+        return True
+    # A failed assignment can still have partially changed the live shortcut
+    # registry, so restore Kandil as well as any key transferred from KRunner.
+    write_keys(KANDIL_ACTION, original_kandil)
+    if original_krunner is not None and text in original_krunner:
+        write_keys(KRUNNER_ACTION, original_krunner)
+    return False
 
 
 def release_shortcut():
@@ -859,6 +891,7 @@ class Controller(QObject):
         self.web_reply = None
         self.web_cache = {}
         self.favicon_pending = set()
+        self.favicon_retry_after = {}
         self.folder_index = None
         self.emoji = None
         self.ai_chat = {"provider": "", "messages": []}
@@ -1179,7 +1212,8 @@ class Controller(QObject):
         path = os.path.join(FAVICON_DIR, hashlib.sha1(host.encode()).hexdigest() + ".png")
         if os.path.exists(path):
             return QUrl.fromLocalFile(path).toString()
-        if host not in self.favicon_pending:
+        now = time.monotonic()
+        if host not in self.favicon_pending and now >= self.favicon_retry_after.get(host, 0):
             self.favicon_pending.add(host)
             request = QNetworkRequest(QUrl(f"https://{host}/favicon.ico"))
             request.setHeader(QNetworkRequest.UserAgentHeader, WEB_USER_AGENT)
@@ -1188,14 +1222,18 @@ class Controller(QObject):
 
             def on_finished():
                 reply.deleteLater()
+                self.favicon_pending.discard(host)
                 image = QImage()
                 if reply.error() == QNetworkReply.NoError and image.loadFromData(reply.readAll()):
                     os.makedirs(FAVICON_DIR, exist_ok=True)
                     if image.width() > 64:
                         image = image.scaledToWidth(64, Qt.SmoothTransformation)
                     if image.save(path, "PNG"):
+                        self.favicon_retry_after.pop(host, None)
                         self.faviconReady.emit(host)
-                # Başarısız olursa bu oturumda yeniden denenmez (host kümede kalır)
+                        return
+                # Transient network or image failures can be retried after a short backoff.
+                self.favicon_retry_after[host] = time.monotonic() + 30
 
             reply.finished.connect(on_finished)
         return ""
