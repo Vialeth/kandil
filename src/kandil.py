@@ -530,8 +530,8 @@ class History:
                     cleaned = dict(entry)
                     cleaned.update(id=match_id, count=max(0, int(count)), last=float(last))
                     for key in ("query", "display", "subtext", "category", "icon"):
-                        if not isinstance(cleaned.get(key, ""), str):
-                            cleaned[key] = ""
+                        value = cleaned.get(key, "")
+                        cleaned[key] = value if isinstance(value, str) else ""
                     self.entries[match_id] = cleaned
         except (OSError, ValueError, TypeError):
             self.entries = {}
