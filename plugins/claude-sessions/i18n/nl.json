@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code-sessies",
+  "plugin.nameGeneral": "Claude Code-sessies (algemeen zoeken)",
+  "plugin.comment": "Naar Claude Code-sessies gaan, ze hervatten of nieuwe starten",
+  "section.open": "Geopende Claude-sessies",
+  "section.resume": "Claude-sessie hervatten",
+  "section.new": "Nieuwe Claude-sessie starten",
+  "status.busy": "bezig",
+  "status.idle": "inactief",
+  "status.waiting": "wacht op u",
+  "status.suspended": "onderbroken, typ fg in het tabblad",
+  "time.minutes": "%1 min geleden",
+  "time.hours": "%1 u geleden",
+  "time.days": "%1 d geleden",
+  "session.untitled": "Naamloze sessie",
+  "error.tab": "Het Konsole-tabblad van deze sessie is niet gevonden.",
+  "error.open": "De sessie kon niet worden geopend: %1"
+}

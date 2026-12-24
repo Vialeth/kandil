@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code-sessioner",
+  "plugin.nameGeneral": "Claude Code-sessioner (generel søgning)",
+  "plugin.comment": "Skift til, genoptag eller start Claude Code-sessioner",
+  "section.open": "Åbne Claude-sessioner",
+  "section.resume": "Genoptag Claude-session",
+  "section.new": "Start ny Claude-session",
+  "status.busy": "arbejder",
+  "status.idle": "inaktiv",
+  "status.waiting": "venter på dig",
+  "status.suspended": "sat på pause, skriv fg i dens faneblad",
+  "time.minutes": "for %1 min siden",
+  "time.hours": "for %1 t siden",
+  "time.days": "for %1 d siden",
+  "session.untitled": "Session uden navn",
+  "error.tab": "Konsole-fanebladet for denne session blev ikke fundet.",
+  "error.open": "Sessionen kunne ikke åbnes: %1"
+}

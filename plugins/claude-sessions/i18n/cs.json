@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Relace Claude Code",
+  "plugin.nameGeneral": "Relace Claude Code (obecné hledání)",
+  "plugin.comment": "Přepnout na relaci Claude Code, pokračovat v ní nebo začít novou",
+  "section.open": "Otevřené relace Claude",
+  "section.resume": "Pokračovat v relaci Claude",
+  "section.new": "Začít novou relaci Claude",
+  "status.busy": "pracuje",
+  "status.idle": "nečinná",
+  "status.waiting": "čeká na vás",
+  "status.suspended": "pozastavená, na její kartě napište fg",
+  "time.minutes": "před %1 min",
+  "time.hours": "před %1 h",
+  "time.days": "před %1 d",
+  "session.untitled": "Relace bez názvu",
+  "error.tab": "Karta Konsole této relace nebyla nalezena.",
+  "error.open": "Relaci se nepodařilo otevřít: %1"
+}

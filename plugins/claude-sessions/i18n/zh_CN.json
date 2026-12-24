@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code 会话",
+  "plugin.nameGeneral": "Claude Code 会话（常规搜索）",
+  "plugin.comment": "切换、恢复或新建 Claude Code 会话",
+  "section.open": "打开的 Claude 会话",
+  "section.resume": "恢复 Claude 会话",
+  "section.new": "新建 Claude 会话",
+  "status.busy": "工作中",
+  "status.idle": "空闲",
+  "status.waiting": "等待您回复",
+  "status.suspended": "已挂起，请在其标签页中输入 fg",
+  "time.minutes": "%1 分钟前",
+  "time.hours": "%1 小时前",
+  "time.days": "%1 天前",
+  "session.untitled": "未命名会话",
+  "error.tab": "未找到此会话的 Konsole 标签页。",
+  "error.open": "无法打开会话：%1"
+}

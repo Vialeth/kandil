@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Συνεδρίες Claude Code",
+  "plugin.nameGeneral": "Συνεδρίες Claude Code (γενική αναζήτηση)",
+  "plugin.comment": "Μετάβαση, συνέχιση ή έναρξη συνεδριών Claude Code",
+  "section.open": "Ανοιχτές συνεδρίες Claude",
+  "section.resume": "Συνέχιση συνεδρίας Claude",
+  "section.new": "Έναρξη νέας συνεδρίας Claude",
+  "status.busy": "εργάζεται",
+  "status.idle": "αδρανής",
+  "status.waiting": "σας περιμένει",
+  "status.suspended": "σε αναστολή, γράψτε fg στην καρτέλα της",
+  "time.minutes": "πριν από %1 λ.",
+  "time.hours": "πριν από %1 ώ.",
+  "time.days": "πριν από %1 ημ.",
+  "session.untitled": "Συνεδρία χωρίς τίτλο",
+  "error.tab": "Δεν βρέθηκε η καρτέλα Konsole αυτής της συνεδρίας.",
+  "error.open": "Δεν ήταν δυνατό το άνοιγμα της συνεδρίας: %1"
+}

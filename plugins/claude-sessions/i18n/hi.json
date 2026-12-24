@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code सत्र",
+  "plugin.nameGeneral": "Claude Code सत्र (सामान्य खोज)",
+  "plugin.comment": "Claude Code सत्रों पर जाएँ, उन्हें जारी रखें या नया शुरू करें",
+  "section.open": "खुले Claude सत्र",
+  "section.resume": "Claude सत्र जारी रखें",
+  "section.new": "नया Claude सत्र शुरू करें",
+  "status.busy": "काम कर रहा है",
+  "status.idle": "निष्क्रिय",
+  "status.waiting": "आपकी प्रतीक्षा में",
+  "status.suspended": "रुका हुआ, इसके टैब में fg लिखें",
+  "time.minutes": "%1 मिनट पहले",
+  "time.hours": "%1 घंटे पहले",
+  "time.days": "%1 दिन पहले",
+  "session.untitled": "बिना नाम का सत्र",
+  "error.tab": "इस सत्र का Konsole टैब नहीं मिला।",
+  "error.open": "सत्र नहीं खोला जा सका: %1"
+}

@@ -96,6 +96,14 @@ services and Claude can be added in the settings. [Local AI guide](docs/local-ai
 
 <img src="docs/screenshots/ai-chat.png" alt="A conversation with a local model" width="560">
 
+### Claude Code sessions
+
+An optional plugin finds [Claude Code](https://claude.com/claude-code) sessions.
+`cl` lists the open sessions, recent sessions and project folders; Enter switches
+to the Konsole tab of an open session, resumes an old one in its folder, or
+starts a new one. Sessions are found by their title or by what was written in
+them. [More…](#claude-code-sessions-1)
+
 ### Shell commands
 
 `>` runs a shell command when Enter is pressed and shows its output and exit
@@ -172,6 +180,7 @@ settings.
 | `--shortcut KEYS` | Use a different shortcut, e.g. `"Meta+Space"`, or `none` |
 | `--keep-krunner` | Do not change KRunner's shortcuts |
 | `--deps-only` | Only check and install the dependencies |
+| `--claude-sessions` | Also install the [Claude Code sessions](#claude-code-sessions-1) plugin |
 
 ## Usage
 
@@ -280,6 +289,50 @@ file but to `~/.config/kandil/secrets.json`, which only the user can read; for
 Anthropic, `ANTHROPIC_API_KEY` is used when no key is saved. The system prompt
 can be changed on the same page. Conversations are kept in memory only.
 
+### Claude Code sessions
+
+The plugin is not installed by default. It requires Claude Code, Konsole and the
+Python modules `dbus` and `gi`:
+
+```bash
+./install.sh --claude-sessions
+```
+
+or, to add only the plugin to an existing installation,
+`./plugins/claude-sessions/install.sh`. It is a KRunner plugin, so it also works
+in KRunner.
+
+| Query | Results |
+|---|---|
+| `cl` | Open sessions, recent sessions and project folders |
+| `cl login bug` | Sessions whose title, folder or messages contain the words |
+| `login bug` | The same without the keyword, listed after applications |
+
+`claude` works like `cl`. If no session contains all the words, the closest ones
+are listed. The message that matched is shown next to the session.
+
+| Result | Enter |
+|---|---|
+| Open Claude sessions | Switches to the Konsole tab the session runs in |
+| Resume Claude session | Runs `claude --resume` in the folder of the session |
+| Start new Claude session | Runs `claude` in the folder |
+
+Sessions open in a new tab of the current Konsole window. Konsole windows that
+were already open when the plugin was installed do not know its profile, so a new
+window is opened until Konsole is restarted. When Claude Code exits, the shell
+stays open in the folder. Open sessions in other terminals are listed, but cannot
+be switched to.
+
+The plugin reads Claude Code's files in `~/.claude` and does not change them. The
+messages are kept in memory only and nothing is sent over the network. Claude Code
+does not document the format of these files, so an update of Claude Code can break
+the plugin.
+
+To list the results of `cl` before the applications, the installer puts the plugin
+first in KRunner's plugin order (`~/.config/krunnerrc`).
+`~/.local/share/kandil-claude-sessions/uninstall.sh` removes the plugin and
+restores the order. Kandil's uninstaller does the same.
+
 ### Search engines
 
 A search engine keyword followed by a space opens the search on that site in the
@@ -360,7 +413,9 @@ Texts that come from KRunner plugins, such as category names, are translated by
 KDE and follow the selected language after Kandil is restarted.
 
 Translation files are in [`src/i18n`](src/i18n), one JSON file per language.
-English (`en.json`) is the reference file and is used for missing strings.
+English (`en.json`) is the reference file and is used for missing strings. The
+Claude Code sessions plugin has its own files in
+[`plugins/claude-sessions/i18n`](plugins/claude-sessions/i18n).
 Corrections and new languages can be submitted as pull requests.
 
 ## Uninstallation
@@ -400,6 +455,7 @@ of the card.
 | `~/.config/kandil/secrets.json` | API keys (readable only by the user) |
 | `~/.local/state/kandil/history.json` | History |
 | `~/.config/systemd/user/kandil.service` | User service |
+| `~/.local/share/kandil-claude-sessions/` | Claude Code sessions plugin, if installed |
 
 ## Troubleshooting
 

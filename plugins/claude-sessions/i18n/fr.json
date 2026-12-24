@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sessions Claude Code",
+  "plugin.nameGeneral": "Sessions Claude Code (recherche générale)",
+  "plugin.comment": "Afficher, reprendre ou démarrer des sessions Claude Code",
+  "section.open": "Sessions Claude ouvertes",
+  "section.resume": "Reprendre la session Claude",
+  "section.new": "Démarrer une nouvelle session Claude",
+  "status.busy": "en cours",
+  "status.idle": "inactive",
+  "status.waiting": "vous attend",
+  "status.suspended": "suspendue, saisissez fg dans son onglet",
+  "time.minutes": "il y a %1 min",
+  "time.hours": "il y a %1 h",
+  "time.days": "il y a %1 j",
+  "session.untitled": "Session sans titre",
+  "error.tab": "L’onglet Konsole de cette session est introuvable.",
+  "error.open": "Impossible d’ouvrir la session : %1"
+}

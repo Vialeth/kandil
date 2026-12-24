@@ -1,0 +1,18 @@
+{
+  "plugin.name": "جلسات Claude Code",
+  "plugin.nameGeneral": "جلسات Claude Code (البحث العام)",
+  "plugin.comment": "الانتقال إلى جلسات Claude Code أو استئنافها أو بدء جلسة جديدة",
+  "section.open": "جلسات Claude المفتوحة",
+  "section.resume": "استئناف جلسة Claude",
+  "section.new": "بدء جلسة Claude جديدة",
+  "status.busy": "قيد العمل",
+  "status.idle": "خاملة",
+  "status.waiting": "في انتظارك",
+  "status.suspended": "معلّقة، اكتب fg في تبويبها",
+  "time.minutes": "قبل %1 د",
+  "time.hours": "قبل %1 س",
+  "time.days": "قبل %1 ي",
+  "session.untitled": "جلسة بلا عنوان",
+  "error.tab": "لم يُعثر على تبويب Konsole لهذه الجلسة.",
+  "error.open": "تعذّر فتح الجلسة: %1"
+}

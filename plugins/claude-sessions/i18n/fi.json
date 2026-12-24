@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code -istunnot",
+  "plugin.nameGeneral": "Claude Code -istunnot (yleinen haku)",
+  "plugin.comment": "Siirry Claude Code -istuntoihin, jatka niitä tai aloita uusi",
+  "section.open": "Avoimet Claude-istunnot",
+  "section.resume": "Jatka Claude-istuntoa",
+  "section.new": "Aloita uusi Claude-istunto",
+  "status.busy": "työskentelee",
+  "status.idle": "jouten",
+  "status.waiting": "odottaa sinua",
+  "status.suspended": "keskeytetty, kirjoita fg sen välilehteen",
+  "time.minutes": "%1 min sitten",
+  "time.hours": "%1 t sitten",
+  "time.days": "%1 pv sitten",
+  "session.untitled": "Nimetön istunto",
+  "error.tab": "Tämän istunnon Konsole-välilehteä ei löytynyt.",
+  "error.open": "Istuntoa ei voitu avata: %1"
+}

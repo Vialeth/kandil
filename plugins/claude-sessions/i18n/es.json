@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sesiones de Claude Code",
+  "plugin.nameGeneral": "Sesiones de Claude Code (búsqueda general)",
+  "plugin.comment": "Cambiar a sesiones de Claude Code, reanudarlas o iniciar otras nuevas",
+  "section.open": "Sesiones de Claude abiertas",
+  "section.resume": "Reanudar sesión de Claude",
+  "section.new": "Iniciar nueva sesión de Claude",
+  "status.busy": "trabajando",
+  "status.idle": "inactiva",
+  "status.waiting": "esperándole",
+  "status.suspended": "suspendida, escriba fg en su pestaña",
+  "time.minutes": "hace %1 min",
+  "time.hours": "hace %1 h",
+  "time.days": "hace %1 d",
+  "session.untitled": "Sesión sin título",
+  "error.tab": "No se encontró la pestaña de Konsole de esta sesión.",
+  "error.open": "No se pudo abrir la sesión: %1"
+}

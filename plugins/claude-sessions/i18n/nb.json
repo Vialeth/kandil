@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code-økter",
+  "plugin.nameGeneral": "Claude Code-økter (generelt søk)",
+  "plugin.comment": "Bytt til, gjenoppta eller start Claude Code-økter",
+  "section.open": "Åpne Claude-økter",
+  "section.resume": "Gjenoppta Claude-økt",
+  "section.new": "Start ny Claude-økt",
+  "status.busy": "arbeider",
+  "status.idle": "inaktiv",
+  "status.waiting": "venter på deg",
+  "status.suspended": "satt på pause, skriv fg i fanen",
+  "time.minutes": "for %1 min siden",
+  "time.hours": "for %1 t siden",
+  "time.days": "for %1 d siden",
+  "session.untitled": "Økt uten navn",
+  "error.tab": "Fant ikke Konsole-fanen til denne økten.",
+  "error.open": "Økten kunne ikke åpnes: %1"
+}

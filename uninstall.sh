@@ -112,6 +112,12 @@ else
     ok "$(t "Shortcut entry removed" "Kısayol girdisi kaldırıldı")"
 fi
 
+# Optional plugin, before the program files
+if [ -f "$DATA_HOME/kandil-claude-sessions/uninstall.sh" ]; then
+    step "$(t "Removing the Claude Code sessions plugin" "Claude Code oturumları eklentisi kaldırılıyor")"
+    bash "$DATA_HOME/kandil-claude-sessions/uninstall.sh" --no-restart || true
+fi
+
 # ── 3. Files ─────────────────────────────────────────────────────────
 step "$(t "Removing files" "Dosyalar siliniyor")"
 remove "$CONFIG_HOME/systemd/user/kandil.service"

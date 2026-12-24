@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude-Code-Sitzungen",
+  "plugin.nameGeneral": "Claude-Code-Sitzungen (allgemeine Suche)",
+  "plugin.comment": "Zu Claude-Code-Sitzungen wechseln, sie fortsetzen oder neue starten",
+  "section.open": "Offene Claude-Sitzungen",
+  "section.resume": "Claude-Sitzung fortsetzen",
+  "section.new": "Neue Claude-Sitzung starten",
+  "status.busy": "arbeitet",
+  "status.idle": "inaktiv",
+  "status.waiting": "wartet auf Sie",
+  "status.suspended": "angehalten, fg im Unterfenster eingeben",
+  "time.minutes": "vor %1 Min.",
+  "time.hours": "vor %1 Std.",
+  "time.days": "vor %1 T.",
+  "session.untitled": "Sitzung ohne Titel",
+  "error.tab": "Das Konsole-Unterfenster dieser Sitzung wurde nicht gefunden.",
+  "error.open": "Die Sitzung konnte nicht geöffnet werden: %1"
+}

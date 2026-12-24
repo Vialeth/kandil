@@ -11,6 +11,7 @@
 #   --shortcut KEYS    Global shortcut (default: Alt+Space, "none" to skip)
 #   --keep-krunner     Do not take the shortcut away from KRunner
 #   --deps-only        Only check and install the dependencies
+#   --claude-sessions  Also install the Claude Code sessions plugin
 set -euo pipefail
 
 REPO="Vialeth/kandil"
@@ -31,6 +32,7 @@ INSTALL_DEPS=1
 SHORTCUT="Alt+Space"
 TAKE_FROM_KRUNNER=1
 DEPS_ONLY=0
+CLAUDE_SESSIONS=0
 
 # ── Messages ─────────────────────────────────────────────────────────
 case "${LC_ALL:-${LC_MESSAGES:-${LANG:-}}}" in tr*) TR=1 ;; *) TR=0 ;; esac
@@ -66,6 +68,7 @@ ask() {
 usage() {
     cat <<'EOF'
 Usage: install.sh [--yes] [--no-deps] [--shortcut KEYS] [--keep-krunner] [--deps-only]
+                  [--claude-sessions]
 
   -y, --yes          Do not ask questions, accept the defaults
       --no-deps      Do not install missing packages
@@ -73,6 +76,8 @@ Usage: install.sh [--yes] [--no-deps] [--shortcut KEYS] [--keep-krunner] [--deps
                      Global shortcut (default: Alt+Space, "none" to skip)
       --keep-krunner Do not take the shortcut away from KRunner
       --deps-only    Only check and install the dependencies
+      --claude-sessions
+                     Also install the Claude Code sessions plugin
   -h, --help         Show this help
 
 Running the installer again updates an existing installation.
@@ -87,6 +92,7 @@ while [ $# -gt 0 ]; do
         --shortcut) SHORTCUT="${2:-}"; shift ;;
         --keep-krunner) TAKE_FROM_KRUNNER=0 ;;
         --deps-only) DEPS_ONLY=1 ;;
+        --claude-sessions) CLAUDE_SESSIONS=1 ;;
         -h|--help) usage ;;
         *) die "$(t "Unknown option: $1" "Bilinmeyen seçenek: $1")" ;;
     esac
@@ -393,6 +399,15 @@ PY
 # Let KDE index the new .desktop file now, so that it does not reset the shortcut later
 command -v kbuildsycoca6 >/dev/null && kbuildsycoca6 >/dev/null 2>&1 || true
 ok "$(t "Service, D-Bus activation and shortcut entry" "Servis, D-Bus etkinleştirme ve kısayol girdisi")"
+
+# Optional plugin; once installed, it is updated together with Kandil
+PLUGIN="$SRC/../plugins/claude-sessions"
+if [ -f "$PLUGIN/install.sh" ] && { [ "$CLAUDE_SESSIONS" = 1 ] || [ -d "$DATA_HOME/kandil-claude-sessions" ]; }; then
+    step "$(t "Installing the Claude Code sessions plugin" "Claude Code oturumları eklentisi kuruluyor")"
+    bash "$PLUGIN/install.sh" --no-restart \
+        || warn "$(t "The plugin could not be installed; Kandil works without it." \
+                     "Eklenti kurulamadı; Kandil onsuz çalışır.")"
+fi
 
 systemctl --user daemon-reload
 # restart, not just start: an update must replace the running version

@@ -1,0 +1,18 @@
+{
+  "plugin.name": "نشست‌های Claude Code",
+  "plugin.nameGeneral": "نشست‌های Claude Code (جستجوی عمومی)",
+  "plugin.comment": "رفتن به نشست‌های Claude Code، ادامه دادن یا آغاز نشست تازه",
+  "section.open": "نشست‌های باز Claude",
+  "section.resume": "ادامهٔ نشست Claude",
+  "section.new": "آغاز نشست تازهٔ Claude",
+  "status.busy": "در حال کار",
+  "status.idle": "بیکار",
+  "status.waiting": "در انتظار شما",
+  "status.suspended": "معلق، در زبانهٔ آن fg بنویسید",
+  "time.minutes": "%1 دقیقه پیش",
+  "time.hours": "%1 ساعت پیش",
+  "time.days": "%1 روز پیش",
+  "session.untitled": "نشست بی‌نام",
+  "error.tab": "زبانهٔ Konsole این نشست پیدا نشد.",
+  "error.open": "نشست باز نشد: %1"
+}

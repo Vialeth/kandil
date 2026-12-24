@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code oturumları",
+  "plugin.nameGeneral": "Claude Code oturumları (genel arama)",
+  "plugin.comment": "Claude Code oturumlarına geç, sürdür ya da yeni oturum başlat",
+  "section.open": "Açık Claude oturumları",
+  "section.resume": "Claude oturumunu sürdür",
+  "section.new": "Yeni Claude oturumu başlat",
+  "status.busy": "çalışıyor",
+  "status.idle": "boşta",
+  "status.waiting": "sizi bekliyor",
+  "status.suspended": "askıda, sekmesinde fg yazın",
+  "time.minutes": "%1 dk önce",
+  "time.hours": "%1 sa önce",
+  "time.days": "%1 gün önce",
+  "session.untitled": "Adsız oturum",
+  "error.tab": "Bu oturumun Konsole sekmesi bulunamadı.",
+  "error.open": "Oturum açılamadı: %1"
+}

@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code sessiyaları",
+  "plugin.nameGeneral": "Claude Code sessiyaları (ümumi axtarış)",
+  "plugin.comment": "Claude Code sessiyalarına keç, davam etdir və ya yenisini başlat",
+  "section.open": "Açıq Claude sessiyaları",
+  "section.resume": "Claude sessiyasını davam etdir",
+  "section.new": "Yeni Claude sessiyası başlat",
+  "status.busy": "işləyir",
+  "status.idle": "boşdadır",
+  "status.waiting": "sizi gözləyir",
+  "status.suspended": "dayandırılıb, vərəqində fg yazın",
+  "time.minutes": "%1 dəq əvvəl",
+  "time.hours": "%1 saat əvvəl",
+  "time.days": "%1 gün əvvəl",
+  "session.untitled": "Adsız sessiya",
+  "error.tab": "Bu sessiyanın Konsole vərəqi tapılmadı.",
+  "error.open": "Sessiya açıla bilmədi: %1"
+}

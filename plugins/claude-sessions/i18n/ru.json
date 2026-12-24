@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Сеансы Claude Code",
+  "plugin.nameGeneral": "Сеансы Claude Code (общий поиск)",
+  "plugin.comment": "Переход к сеансам Claude Code, их продолжение или запуск новых",
+  "section.open": "Открытые сеансы Claude",
+  "section.resume": "Продолжить сеанс Claude",
+  "section.new": "Начать новый сеанс Claude",
+  "status.busy": "работает",
+  "status.idle": "бездействует",
+  "status.waiting": "ожидает вас",
+  "status.suspended": "приостановлен, введите fg в его вкладке",
+  "time.minutes": "%1 мин назад",
+  "time.hours": "%1 ч назад",
+  "time.days": "%1 дн. назад",
+  "session.untitled": "Сеанс без названия",
+  "error.tab": "Вкладка Konsole этого сеанса не найдена.",
+  "error.open": "Не удалось открыть сеанс: %1"
+}

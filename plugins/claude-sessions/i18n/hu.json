@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code-munkamenetek",
+  "plugin.nameGeneral": "Claude Code-munkamenetek (általános keresés)",
+  "plugin.comment": "Váltás Claude Code-munkamenetekre, folytatásuk vagy új indítása",
+  "section.open": "Nyitott Claude-munkamenetek",
+  "section.resume": "Claude-munkamenet folytatása",
+  "section.new": "Új Claude-munkamenet indítása",
+  "status.busy": "dolgozik",
+  "status.idle": "tétlen",
+  "status.waiting": "Önre vár",
+  "status.suspended": "felfüggesztve, írja be a lapján: fg",
+  "time.minutes": "%1 perce",
+  "time.hours": "%1 órája",
+  "time.days": "%1 napja",
+  "session.untitled": "Névtelen munkamenet",
+  "error.tab": "A munkamenet Konsole-lapja nem található.",
+  "error.open": "A munkamenet nem nyitható meg: %1"
+}

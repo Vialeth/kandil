@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code セッション",
+  "plugin.nameGeneral": "Claude Code セッション（通常の検索）",
+  "plugin.comment": "Claude Code セッションの切り替え、再開、新規開始",
+  "section.open": "開いている Claude セッション",
+  "section.resume": "Claude セッションを再開",
+  "section.new": "新しい Claude セッションを開始",
+  "status.busy": "作業中",
+  "status.idle": "待機中",
+  "status.waiting": "入力待ち",
+  "status.suspended": "一時停止中（タブで fg と入力）",
+  "time.minutes": "%1 分前",
+  "time.hours": "%1 時間前",
+  "time.days": "%1 日前",
+  "session.untitled": "無題のセッション",
+  "error.tab": "このセッションの Konsole タブが見つかりませんでした。",
+  "error.open": "セッションを開けませんでした: %1"
+}

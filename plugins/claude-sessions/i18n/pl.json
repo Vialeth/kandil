@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sesje Claude Code",
+  "plugin.nameGeneral": "Sesje Claude Code (wyszukiwanie ogólne)",
+  "plugin.comment": "Przełączanie, wznawianie i rozpoczynanie sesji Claude Code",
+  "section.open": "Otwarte sesje Claude",
+  "section.resume": "Wznów sesję Claude",
+  "section.new": "Rozpocznij nową sesję Claude",
+  "status.busy": "pracuje",
+  "status.idle": "bezczynna",
+  "status.waiting": "czeka na Ciebie",
+  "status.suspended": "wstrzymana, wpisz fg w jej karcie",
+  "time.minutes": "%1 min temu",
+  "time.hours": "%1 godz. temu",
+  "time.days": "%1 dni temu",
+  "session.untitled": "Sesja bez nazwy",
+  "error.tab": "Nie znaleziono karty Konsole tej sesji.",
+  "error.open": "Nie udało się otworzyć sesji: %1"
+}

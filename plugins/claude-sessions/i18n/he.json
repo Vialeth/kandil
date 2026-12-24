@@ -1,0 +1,18 @@
+{
+  "plugin.name": "הפעלות Claude Code",
+  "plugin.nameGeneral": "הפעלות Claude Code (חיפוש כללי)",
+  "plugin.comment": "מעבר להפעלות Claude Code, המשך שלהן או התחלת הפעלה חדשה",
+  "section.open": "הפעלות Claude פתוחות",
+  "section.resume": "המשך הפעלת Claude",
+  "section.new": "התחלת הפעלת Claude חדשה",
+  "status.busy": "בעבודה",
+  "status.idle": "לא פעילה",
+  "status.waiting": "ממתינה לך",
+  "status.suspended": "מושהית, יש להקליד fg בלשונית שלה",
+  "time.minutes": "לפני %1 דק׳",
+  "time.hours": "לפני %1 שע׳",
+  "time.days": "לפני %1 ימים",
+  "session.untitled": "הפעלה ללא שם",
+  "error.tab": "לשונית Konsole של הפעלה זו לא נמצאה.",
+  "error.open": "לא ניתן לפתוח את ההפעלה: %1"
+}

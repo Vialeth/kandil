@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sessioni di Claude Code",
+  "plugin.nameGeneral": "Sessioni di Claude Code (ricerca generale)",
+  "plugin.comment": "Passa alle sessioni di Claude Code, riprendile o avviane di nuove",
+  "section.open": "Sessioni di Claude aperte",
+  "section.resume": "Riprendi sessione di Claude",
+  "section.new": "Avvia nuova sessione di Claude",
+  "status.busy": "al lavoro",
+  "status.idle": "inattiva",
+  "status.waiting": "in attesa di te",
+  "status.suspended": "sospesa, digita fg nella sua scheda",
+  "time.minutes": "%1 min fa",
+  "time.hours": "%1 h fa",
+  "time.days": "%1 g fa",
+  "session.untitled": "Sessione senza titolo",
+  "error.tab": "La scheda di Konsole di questa sessione non è stata trovata.",
+  "error.open": "Impossibile aprire la sessione: %1"
+}

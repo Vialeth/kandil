@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Phiên Claude Code",
+  "plugin.nameGeneral": "Phiên Claude Code (tìm kiếm chung)",
+  "plugin.comment": "Chuyển đến, tiếp tục hoặc bắt đầu phiên Claude Code",
+  "section.open": "Phiên Claude đang mở",
+  "section.resume": "Tiếp tục phiên Claude",
+  "section.new": "Bắt đầu phiên Claude mới",
+  "status.busy": "đang làm việc",
+  "status.idle": "đang rảnh",
+  "status.waiting": "đang chờ bạn",
+  "status.suspended": "đã tạm dừng, gõ fg trong thẻ của phiên",
+  "time.minutes": "%1 phút trước",
+  "time.hours": "%1 giờ trước",
+  "time.days": "%1 ngày trước",
+  "session.untitled": "Phiên chưa đặt tên",
+  "error.tab": "Không tìm thấy thẻ Konsole của phiên này.",
+  "error.open": "Không thể mở phiên: %1"
+}

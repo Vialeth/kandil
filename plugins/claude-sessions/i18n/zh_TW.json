@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code 工作階段",
+  "plugin.nameGeneral": "Claude Code 工作階段（一般搜尋）",
+  "plugin.comment": "切換、繼續或新增 Claude Code 工作階段",
+  "section.open": "開啟中的 Claude 工作階段",
+  "section.resume": "繼續 Claude 工作階段",
+  "section.new": "新增 Claude 工作階段",
+  "status.busy": "工作中",
+  "status.idle": "閒置",
+  "status.waiting": "等待您回覆",
+  "status.suspended": "已暫停，請在其分頁中輸入 fg",
+  "time.minutes": "%1 分鐘前",
+  "time.hours": "%1 小時前",
+  "time.days": "%1 天前",
+  "session.untitled": "未命名的工作階段",
+  "error.tab": "找不到此工作階段的 Konsole 分頁。",
+  "error.open": "無法開啟工作階段：%1"
+}

@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code 세션",
+  "plugin.nameGeneral": "Claude Code 세션(일반 검색)",
+  "plugin.comment": "Claude Code 세션으로 전환, 재개 또는 새로 시작",
+  "section.open": "열린 Claude 세션",
+  "section.resume": "Claude 세션 재개",
+  "section.new": "새 Claude 세션 시작",
+  "status.busy": "작업 중",
+  "status.idle": "유휴",
+  "status.waiting": "응답 대기 중",
+  "status.suspended": "일시 중지됨, 탭에서 fg 입력",
+  "time.minutes": "%1분 전",
+  "time.hours": "%1시간 전",
+  "time.days": "%1일 전",
+  "session.untitled": "제목 없는 세션",
+  "error.tab": "이 세션의 Konsole 탭을 찾을 수 없습니다.",
+  "error.open": "세션을 열 수 없습니다: %1"
+}

@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sesi Claude Code",
+  "plugin.nameGeneral": "Sesi Claude Code (pencarian umum)",
+  "plugin.comment": "Beralih ke, lanjutkan, atau mulai sesi Claude Code",
+  "section.open": "Sesi Claude yang terbuka",
+  "section.resume": "Lanjutkan sesi Claude",
+  "section.new": "Mulai sesi Claude baru",
+  "status.busy": "bekerja",
+  "status.idle": "menganggur",
+  "status.waiting": "menunggu Anda",
+  "status.suspended": "ditangguhkan, ketik fg di tabnya",
+  "time.minutes": "%1 mnt lalu",
+  "time.hours": "%1 jam lalu",
+  "time.days": "%1 hari lalu",
+  "session.untitled": "Sesi tanpa judul",
+  "error.tab": "Tab Konsole sesi ini tidak ditemukan.",
+  "error.open": "Sesi tidak dapat dibuka: %1"
+}

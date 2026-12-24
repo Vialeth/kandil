@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Sesiuni Claude Code",
+  "plugin.nameGeneral": "Sesiuni Claude Code (căutare generală)",
+  "plugin.comment": "Comutare la sesiuni Claude Code, reluarea lor sau pornirea unora noi",
+  "section.open": "Sesiuni Claude deschise",
+  "section.resume": "Reia sesiunea Claude",
+  "section.new": "Pornește o sesiune Claude nouă",
+  "status.busy": "lucrează",
+  "status.idle": "inactivă",
+  "status.waiting": "vă așteaptă",
+  "status.suspended": "suspendată, tastați fg în fila ei",
+  "time.minutes": "acum %1 min",
+  "time.hours": "acum %1 h",
+  "time.days": "acum %1 z",
+  "session.untitled": "Sesiune fără titlu",
+  "error.tab": "Fila Konsole a acestei sesiuni nu a fost găsită.",
+  "error.open": "Sesiunea nu a putut fi deschisă: %1"
+}

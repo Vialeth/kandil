@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Сесии на Claude Code",
+  "plugin.nameGeneral": "Сесии на Claude Code (общо търсене)",
+  "plugin.comment": "Превключване, продължаване или започване на сесии на Claude Code",
+  "section.open": "Отворени сесии на Claude",
+  "section.resume": "Продължаване на сесия на Claude",
+  "section.new": "Нова сесия на Claude",
+  "status.busy": "работи",
+  "status.idle": "неактивна",
+  "status.waiting": "очаква ви",
+  "status.suspended": "спряна, въведете fg в раздела ѝ",
+  "time.minutes": "преди %1 мин",
+  "time.hours": "преди %1 ч",
+  "time.days": "преди %1 дни",
+  "session.untitled": "Сесия без име",
+  "error.tab": "Разделът на Konsole за тази сесия не е намерен.",
+  "error.open": "Сесията не можа да бъде отворена: %1"
+}

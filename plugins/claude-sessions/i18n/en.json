@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code sessions",
+  "plugin.nameGeneral": "Claude Code sessions (general search)",
+  "plugin.comment": "Switch to, resume or start Claude Code sessions",
+  "section.open": "Open Claude sessions",
+  "section.resume": "Resume Claude session",
+  "section.new": "Start new Claude session",
+  "status.busy": "working",
+  "status.idle": "idle",
+  "status.waiting": "waiting for you",
+  "status.suspended": "suspended, type fg in its tab",
+  "time.minutes": "%1 min ago",
+  "time.hours": "%1 h ago",
+  "time.days": "%1 d ago",
+  "session.untitled": "Untitled session",
+  "error.tab": "The Konsole tab of this session was not found.",
+  "error.open": "The session could not be opened: %1"
+}

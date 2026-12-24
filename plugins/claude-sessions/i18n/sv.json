@@ -1,0 +1,18 @@
+{
+  "plugin.name": "Claude Code-sessioner",
+  "plugin.nameGeneral": "Claude Code-sessioner (allmän sökning)",
+  "plugin.comment": "Växla till, återuppta eller starta Claude Code-sessioner",
+  "section.open": "Öppna Claude-sessioner",
+  "section.resume": "Återuppta Claude-session",
+  "section.new": "Starta ny Claude-session",
+  "status.busy": "arbetar",
+  "status.idle": "inaktiv",
+  "status.waiting": "väntar på dig",
+  "status.suspended": "pausad, skriv fg i dess flik",
+  "time.minutes": "för %1 min sedan",
+  "time.hours": "för %1 h sedan",
+  "time.days": "för %1 d sedan",
+  "session.untitled": "Namnlös session",
+  "error.tab": "Konsole-fliken för den här sessionen hittades inte.",
+  "error.open": "Sessionen kunde inte öppnas: %1"
+}
